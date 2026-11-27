@@ -6,7 +6,7 @@ Lire seulement la partie utile. **Statut :** modèles et dépendances observés 
 
 Un export XML natif de Glossaire peut compléter une sauvegarde sans utilisateurs : le fichier fourni dans un projet de validation a été importé par le formulaire Moodle 5.1.8+ avec 15 entrées et neuf fichiers intégrés dont les empreintes correspondent (2026-11-03). Cette preuve concerne l'import natif d'un export existant ; elle ne constitue pas un générateur XML v5 ni une garantie pour tous les contenus ou versions. Ne pas redemander un exemple déjà fourni : examiner d'abord les sources du projet.
 
-Pour livrer un Glossaire à l'utilisateur, suivre [le parcours sans serveur local](sauvegardes.md#parcours-utilisateur-sans-serveur-local) : fournir les définitions, annoncer la saisie manuelle ou l'import restant à vérifier, sans demander de CLI ni d'installation Moodle. L'étape locale v5 ci-dessous est un outil de développement, pas un prérequis utilisateur.
+Pour livrer un Glossaire à l'utilisateur, suivre [le parcours d'import](sauvegardes.md#parcours-utilisateur-sans-serveur-local) : avec un atelier, livrer l'export XML natif produit après reprise des termes ; sans atelier, fournir les définitions et annoncer la saisie manuelle, sans demander de CLI ni d'installation Moodle. La reprise locale v5 s'exécute dans l'atelier ; ce n'est pas un prérequis utilisateur.
 
 Pour un **forum**, préciser ce qui doit être publié, à qui répondre, les règles de visibilité et le retour attendu. Créer le type de forum approprié, régler groupes, abonnements, évaluation et achèvement si utiles. Tester publication et réponse sous le rôle prévu ; une consigne de participation ne configure pas une condition d'achèvement.
 

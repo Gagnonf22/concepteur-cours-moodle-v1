@@ -4,7 +4,7 @@ Lire pour exploiter une sauvegarde existante. Utiliser [mbz-retouches-locales.md
 
 ## Parcours utilisateur sans serveur local
 
-La skill ne demande aucune installation de Moodle local ni aucun serveur web à transporter. Les essais se font dans le Moodle existant de l'utilisateur, selon les droits et règles de son organisation.
+Ce parcours s'applique sans atelier, et dans tous les cas pour l'essai final sur le site cible. La skill ne demande aucune installation de Moodle local ni aucun serveur web à transporter. Les essais sur le site cible se font dans le Moodle existant de l'utilisateur, selon les droits et règles de son organisation.
 
 1. Préparer hors ligne les contenus, ressources et paquets que les outils disponibles savent réellement produire. Livrer un `.mbz` seulement si une voie de fabrication compatible est disponible ; sinon, expliciter les créations manuelles nécessaires et fournir les fichiers utiles. Un plan JSON n'est pas une sauvegarde importable.
 2. Joindre au livrable les composants requis, limites connues, consignes de restauration/import par l'interface et manipulations complémentaires. Prévoir un cours de test distinct autorisé ; si l'utilisateur n'a pas les droits nécessaires, faire intervenir la personne habilitée, sans demander un serveur personnel.
@@ -12,7 +12,7 @@ La skill ne demande aucune installation de Moodle local ni aucun serveur web à 
 4. Fournir une fiche d'essai adaptée au parcours : navigation, médias, remise, résultats, achèvement, restrictions, attestation si présente, clavier et mobile. Décrire les actions et résultats attendus avec les cas pertinents de réussite, d'échec et de condition manquante.
 5. Recueillir observations, messages d'erreur et captures utiles, sans identifiants, secrets ou traces de participants réels ; corriger puis faire réessayer les fonctions touchées. Sans retour, annoncer « À valider dans le Moodle cible », même après un succès de développement local.
 
-Pour le Glossaire v5, le script local de reprise est réservé au développement. La skill ne livre pas encore de fichier d'import natif des termes testé sur le site cible : annoncer ce manque, fournir les définitions et prévoir leur saisie manuelle ou une autre voie d'import vérifiée. Ne pas demander l'exécution de PHP ni l'accès au serveur de l'utilisateur pour contourner cette limite.
+Pour le Glossaire v5, la restauration sans utilisateurs omet les termes. Avec un atelier : après restauration, `restaurer_glossaires.php` les rétablit ; exporter ensuite le Glossaire au format XML natif (export de l'activité) et livrer ce fichier avec le `.mbz` pour un import par l'interface, voie éprouvée au pilote U2. Sans atelier : fournir les définitions et prévoir leur saisie manuelle. Ne pas demander l'exécution de PHP ni l'accès au serveur de l'utilisateur pour contourner cette limite.
 
 ## Identifier la bonne source
 
@@ -55,7 +55,7 @@ Appliquer la transformation prévue, comparer le contenu et contrôler XML, séq
 
 Dans un environnement autorisé, sélectionner les objets et données nécessaires ; pour un modèle destiné à la réutilisation ou au partage, exclure les données des participants. Distinguer ce modèle de la sauvegarde privée de retour arrière décrite ci-dessous. Sauvegarder par les moyens natifs du site, puis vérifier la composition obtenue. Un export partiel doit être annoncé comme tel.
 
-Le [sauvegardeur CLI local](automatisation.md) fournit un profil sans données d'utilisateurs, contrôlé par doublure seulement. Le [contrat de vérification](contrat-structure.md) décrit les contrôles après restauration, dont les restrictions de l'attestation pour deux comptes d'essai ; ils ne remplacent pas le parcours navigateur ni le contrôle du PDF.
+Le [sauvegardeur CLI local](automatisation.md) fournit un profil sans données d'utilisateurs, vérifié en instance locale (Moodle 5.1.8+, 2026-11-01). Le [contrat de vérification](contrat-structure.md) décrit les contrôles après restauration, dont les restrictions de l'attestation pour deux comptes d'essai ; ils ne remplacent pas le parcours navigateur ni le contrôle du PDF.
 
 Restaurer d'abord dans un cours de validation distinct lorsque les effets sont incertains. Vérifier le mode de restauration, les composants requis et les avertissements avant toute fusion/remplacement. Après restauration, relever les nouveaux objets, essayer liens, médias et parcours. Une restauration dite terminée ne prouve pas les fonctions du cours. [Sauvegarde](https://docs.moodle.org/501/en/Course_backup), [restauration](https://docs.moodle.org/501/en/Course_restore).
 

@@ -8,7 +8,7 @@ Pour intégrer hors ligne des activités déjà présentes dans une sauvegarde, 
 
 Pour un entraînement sans conséquence, afficher le H5P **dans la description de section**, avec activité source furtive si le site le permet. Exemple : question et retour sur la page de travail ; contre-exemple : ressource séparée imposant un aller-retour pour pratiquer. Choisir note et suivi selon le besoin, sans créer un enjeu évaluatif par défaut. Les évaluations formatives et sommatives privilégient le [test natif](tests-questions.md).
 
-La retouche d'une sauvegarde est un moyen déjà fourni ; son application reste explicite et limitée par son profil. L'intégration automatique dès la construction n'est pas annoncée par cette règle documentaire. Vérifier les capacités actuelles avant de promettre le résultat.
+La retouche d'une sauvegarde est un moyen déjà fourni ; son application reste explicite et limitée par son profil. Le constructeur v5 intègre aussi un H5P d'entraînement dès la construction ; voir [le contrat v5](contrat-experience-v5.md). Vérifier les capacités actuelles avant de promettre le résultat.
 
 ## Choisir l'objet source
 

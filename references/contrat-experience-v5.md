@@ -10,11 +10,11 @@ En v5, un `h5p` d'entraînement est intégré par défaut dans sa section et sa 
 
 Placer `{{h5p:cle-activite}}` dans le HTML pour choisir l'emplacement. Sans marqueur, l'intégration est ajoutée à la fin de la description. Une clé inconnue, un marqueur répété ou un marqueur visant un H5P non intégré est refusé avant création. Les contextes et liens sont résolus dans le cours courant puis recalculés par le vérificateur après restauration.
 
-Les activités furtives doivent être autorisées dans le site local et prises en charge par le format ; le constructeur refuse leur absence de configuration de site avant de créer le cours. Le filtre d'affichage H5P et les bibliothèques nécessaires doivent être disponibles. Le script n'active pas ces composants. Ne pas annoncer que tous les chemins d'intégration transmettent une note sans essai apprenant.
+Les activités furtives doivent être autorisées dans le site local et prises en charge par le format ; le constructeur refuse leur absence de configuration de site avant de créer le cours. Le filtre d'affichage H5P et les bibliothèques nécessaires doivent être disponibles. Le script n'active pas ces composants ; dans l'atelier, les aligner sur le site cible ou choisir `embed: false`. Ne pas annoncer que tous les chemins d'intégration transmettent une note sans essai apprenant.
 
 ## Glossaire
 
-**Destination utilisateur :** aucune installation Moodle ni exécution de CLI à demander. Le script de reprise ci-dessous est réservé au développement. Ce contrat ne fournit pas encore un fichier d'import natif des termes testé pour l'utilisateur ; fournir les définitions et annoncer une saisie manuelle ou une voie d'import à vérifier dans son Moodle existant. Cette limite ne doit pas être masquée par une promesse de `.mbz` autonome.
+**Destination utilisateur :** aucune installation Moodle ni exécution de CLI à lui demander. Le script de reprise ci-dessous s'exécute dans l'atelier. Pour la destination, livrer l'export XML natif du Glossaire produit dans l'atelier après reprise (voir [sauvegardes.md](sauvegardes.md#parcours-utilisateur-sans-serveur-local)) ; sans atelier, fournir les définitions et annoncer une saisie manuelle. Ne pas masquer cette limite par une promesse de `.mbz` autonome.
 
 ```json
 {"type":"glossary","idnumber":"lexique","name":"Comprendre les repères",

@@ -2,7 +2,7 @@
 
 Consulter cette page pour choisir un outil ou annoncer la portée d'une livraison. Les statuts s'appliquent à une opération précise, pas à tout Moodle.
 
-**Parcours utilisateur :** aucune installation de Moodle local. Préparer les livrables réalisables puis guider leur import et leurs essais par l'utilisateur dans son Moodle existant. Les capacités natives éprouvées localement décrivent les outils de développement, pas une dépendance utilisateur ni un générateur hors ligne universel. Pour le Glossaire v5, la génération d'un XML natif depuis le contrat reste à réaliser et à vérifier ; l'import d'un XML natif existant est éprouvé dans le complément ci-dessous. Fournir les définitions ou le XML disponible et annoncer les manipulations nécessaires. Voir [le parcours d'import](sauvegardes.md#parcours-utilisateur-sans-serveur-local).
+**Atelier ou repli :** avec un atelier autorisé, les capacités natives ci-dessous servent à fabriquer, restaurer et vérifier le cours. Sans atelier, préparer les livrables réalisables hors ligne puis guider leur import et leurs essais dans le Moodle existant, sans installation de Moodle local. Les capacités natives ne sont ni une dépendance utilisateur ni un générateur hors ligne universel. Pour le Glossaire v5, la génération d'un XML natif depuis le contrat reste à réaliser et à vérifier ; l'import d'un XML natif existant est éprouvé dans le complément ci-dessous. Fournir les définitions ou le XML disponible et annoncer les manipulations nécessaires. Voir [le parcours d'import](sauvegardes.md#parcours-utilisateur-sans-serveur-local).
 
 ## Lire les preuves
 
@@ -65,7 +65,7 @@ L'[outil de choix](modele-cours-de-base.md#choisir-les-activités) et [Concevoir
 - Test : achèvement à une tentative terminée distinct de la réussite ; paramètre de tentatives illimitées vérifié, douze tentatives réelles sur un compte de test.
 - Attestation : pratique remise ET Test terminé ET note au seuil. Échec remis et réussite sans pratique refusés ; toutes conditions satisfaites autorisées. PDF produit sous compte apprenant avec nom, date et code ; fond d'essai simple, pas nouvelle validation de tout modèle graphique.
 
-Lire [le contrat v5](contrat-experience-v5.md) pour les prérequis, les champs et l'étape de reprise des termes. Les réglages de site nécessaires aux activités furtives et le filtre doivent être disponibles ; le constructeur ne les active pas lui-même. Aucun essai de production dans U2.
+Lire [le contrat v5](contrat-experience-v5.md) pour les prérequis, les champs et l'étape de reprise des termes. Les réglages de site nécessaires aux activités furtives et le filtre doivent être disponibles ; le constructeur ne les active pas lui-même. Dans l'atelier, les aligner sur le site cible (par exemple `php admin/cli/cfg.php --name=allowstealth --set=1` si le site cible permet les activités furtives) ; sinon, choisir `embed: false`. Aucun essai de production dans U2.
 
 ## Choisir la réalisation
 

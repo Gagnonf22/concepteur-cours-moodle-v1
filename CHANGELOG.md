@@ -1,5 +1,15 @@
 # Historique
 
+## 0.9.0 — en préparation — Autonomie dans un atelier autorisé
+
+- Statut « désuète » retiré du README.
+- **Atelier :** lorsqu'un Moodle de développement ou de test autorisé est disponible, la skill l'exploite pour construire, restaurer, parcourir sous compte apprenant, vérifier, corriger et reconstruire. Sans atelier, la fabrication hors ligne et l'import par l'utilisateur restent le repli ; aucune installation de serveur n'est jamais demandée.
+- Les scripts PHP ne sont plus « réservés au développement de la skill » : ils servent à fabriquer tout cours dans une instance en boucle locale, avec leurs garde-fous inchangés.
+- Validations humaines conservées (choix pédagogiques, changements significatifs de contenu, d'activité ou d'achèvement, direction visuelle, mise en production) ; les itérations techniques à l'intérieur d'une passe n'exigent plus de validation une à une.
+- Consignes propres à une installation renvoyées aux consignes du projet ou de l'environnement ; nouvel exemple `assets/exemple-consignes-atelier.md`.
+- Restauration native documentée (`admin/cli/restore_backup.php` vers un cours neuf), diagnostic H5P reproduit d'abord dans l'atelier, export XML natif du Glossaire depuis l'atelier.
+- Passages périmés alignés sur la matrice des capacités (constructeur v1 à v5, sauvegardeur et Feedback vérifiés en instance, intégration H5P v5).
+
 ## 0.8.1 — 2026-11-04 — Diagnostic des dysfonctionnements H5P
 
 - Démarche ciblée : symptôme, cas connu, essai réversible, vérification et distinction entre contournement et réparation de fabrication.

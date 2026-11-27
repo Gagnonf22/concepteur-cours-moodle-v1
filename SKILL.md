@@ -1,27 +1,34 @@
 ---
 name: concepteur-cours-moodle-v1
-description: Créer un cours Moodle, le concevoir, le réviser ou examiner une sauvegarde .mbz. Utiliser pour préparer le parcours et les maquettes, une vidéo interactive H5P, un test, un devoir, une attestation ou la rétroaction ; choisir les activités, configurer le suivi et vérifier une restauration. Fournit des procédures et des outils dont la portée de fabrication est précisée par capacité.
+description: Créer un cours Moodle, le concevoir, le réviser ou examiner une sauvegarde .mbz. Utiliser pour préparer le parcours et les maquettes, une vidéo interactive H5P, un test, un devoir, une attestation ou la rétroaction ; choisir les activités, configurer le suivi et vérifier une restauration. Fournit des procédures et des outils de fabrication et de vérification, exploitables dans un Moodle de développement autorisé ou hors ligne ; leur portée est précisée par capacité.
 ---
 
 # Construire des cours Moodle
 
 Transformer le besoin en un cours modifiable et vérifiable. Adapter la forme aux objectifs et au public : une vidéo interactive, un devoir, un Livre et un test natif répondent à des besoins différents.
 
-Pour créer un cours, appliquer la [démarche de cocréation](references/conception-cours.md) et le [modèle de base](references/modele-cours-de-base.md) : socle commun, activités de sections adaptées aux objectifs. La personne responsable valide chaque phase ; le plan justifie les choix et écarts au socle et distingue fabrication par la skill et création manuelle dans Moodle. Une petite modification ou un essai de composants reprend seulement les phases pertinentes ; ne pas le juger comme un cours achevé. Reprendre par défaut la direction et l’attestation du cours de référence approuvé.
+Pour créer un cours, appliquer la [démarche de cocréation](references/conception-cours.md) et le [modèle de base](references/modele-cours-de-base.md) : socle commun, activités de sections adaptées aux objectifs. La personne responsable valide chaque phase ; le plan justifie les choix et écarts au socle et distingue fabrication par la skill et création manuelle dans Moodle. Une petite modification ou un essai de composants reprend seulement les phases pertinentes ; ne pas le juger comme un cours achevé. Si le projet désigne un cours de référence approuvé, reprendre par défaut sa direction et son attestation.
 
-**Cinq passes :** 1. Conception → 2. Brouillon fonctionnel, importé et commenté dans le Moodle existant → 3. Maquettes UX à partir du contenu validé et des captures → 4. Finalisation → 5. Essai. La mise en production est une opération distincte, autorisée pour sa cible. À chaque passage, annoncer **ce qui est prêt, ce qui reste provisoire, la validation attendue et la suite** ; attendre cette validation avant la passe suivante. La finition visuelle vient après le brouillon utilisable, en conservant lisibilité et accessibilité de base dès le départ.
+**Cinq passes :** 1. Conception → 2. Brouillon fonctionnel, construit et vérifié dans l'atelier s'il existe, puis parcouru et commenté par la personne responsable → 3. Maquettes UX à partir du contenu validé et des captures → 4. Finalisation → 5. Essai. La mise en production est une opération distincte, autorisée pour sa cible. À chaque passage, annoncer **ce qui est prêt, ce qui reste provisoire, la validation attendue et la suite** ; attendre cette validation avant la passe suivante. La finition visuelle vient après le brouillon utilisable, en conservant lisibilité et accessibilité de base dès le départ.
 
 La construction attend la validation du tableau obligatoire de phase 1, une ligne par activité ou ressource. Tout changement d’outil ultérieur revient à la personne responsable avant exécution ; voir [la démarche](references/conception-cours.md).
 
+Les validations humaines portent sur les choix pédagogiques, les changements significatifs de contenu, d'activité ou d'achèvement, la direction visuelle et la mise en production. À l'intérieur d'une passe, les opérations techniques déjà autorisées — construire, restaurer, parcourir, mesurer, diagnostiquer, corriger un défaut technique, reconstruire — s'enchaînent sans validation par itération ; le bilan de passe les résume. Corriger seulement les défauts réellement constatés. Signaler toute incapacité, erreur, limite ou contradiction au lieu de la contourner en silence.
+
 ## Commencer
 
-**Usage sans serveur local :** ne pas demander à l'utilisateur d'installer, de démarrer ou de transporter un serveur Moodle pour utiliser la skill. Préparer hors ligne les livrables réellement réalisables, puis lui faire importer/restaurer le cours dans son Moodle existant, dans un cours de test autorisé. Fournir les étapes d'import, les manipulations complémentaires et une fiche d'essai ; recueillir ses observations et corriger. Les scripts PHP locaux sont des outils facultatifs de développement et de validation de la skill, pas des prérequis utilisateur. Sans voie de fabrication disponible pour une fonction, annoncer la limite et fournir les ressources et opérations manuelles nécessaires, sans promettre un `.mbz` autonome. Voir [le parcours d'import](references/sauvegardes.md#parcours-utilisateur-sans-serveur-local).
+**Choisir l'atelier.** Relever les moyens réellement disponibles et autorisés pour ce projet : Moodle de développement ou de test, PHP CLI, navigateur automatisable, service ou connecteur, FFmpeg. Les consignes du projet ou de l'environnement (son `CLAUDE.md`, `AGENTS.md` ou équivalent) désignent l'instance autorisée, qui la démarre et ce qui peut y être créé ; les suivre. Voir l'[exemple de consignes d'atelier](assets/exemple-consignes-atelier.md).
+
+- **Atelier disponible :** l'exploiter pleinement. Construire, restaurer dans un cours distinct, parcourir sous compte apprenant de test, vérifier, corriger et reconstruire, puis livrer le `.mbz` et ses compléments pour l'essai sur le site cible. Chaque outil garde ses conditions propres : les scripts PHP fournis n'agissent que sur une instance en boucle locale ; voir [leurs conditions](references/automatisation.md).
+- **Sans atelier :** ne jamais demander d'installer, de démarrer ou de transporter un serveur Moodle. Préparer hors ligne les livrables réellement réalisables, puis guider leur import dans un cours de test du Moodle existant, avec fiche d'essai ; recueillir les observations et corriger. Sans voie de fabrication pour une fonction, annoncer la limite et fournir ressources et opérations manuelles, sans promettre un `.mbz` autonome. Voir [le parcours d'import](references/sauvegardes.md#parcours-utilisateur-sans-serveur-local).
+
+Un succès dans l'atelier s'annonce « vérifié en instance de développement » : le rendu et le parcours restent à valider sur le site cible, dont le thème et les composants peuvent différer.
 
 Créer ou reprendre un dossier de projet propre au cours, distinct de la skill : sources, `DECISIONS.md` et `ROADMAP.md`. Réutiliser son organisation existante. Reprendre le plan, les décisions et les sources déjà présents dans le projet. Identifier la demande : concevoir, fabriquer un contenu, intervenir dans Moodle, examiner une sauvegarde ou corriger un problème. Ne charger que la référence utile ci-dessous.
 
 Pour une intervention dans Moodle, relever version, rôle, format, thème et composants nécessaires à cette intervention. Pour un travail hors ligne, consigner les inconnues qui affecteront l'import ; ne pas exiger un accès au site pour rédiger un plan ou fabriquer un média.
 
-Choisir la voie réellement disponible : préparation de fichiers, retouche de copie, puis import par l'utilisateur ; interface ou service existant uniquement si l'intervention est autorisée. Réserver les scripts locaux au développement dans un environnement déjà disponible et autorisé. La présence d'un composant dans une sauvegarde ne prouve pas qu'un outil peut le créer sur le site cible.
+Choisir la voie réellement disponible : atelier, préparation de fichiers ou retouche de copie ; interface ou service du site cible uniquement si l'intervention y est autorisée. La présence d'un composant dans une sauvegarde ne prouve pas qu'un outil peut le créer sur le site cible.
 
 ## Trouver la bonne procédure
 
@@ -49,7 +56,7 @@ Choisir la voie réellement disponible : préparation de fichiers, retouche de c
 - Distinguer paquet H5P, banque de contenus, activité source, affichage intégré, tentative, note et achèvement. Vérifier les liens nécessaires au besoin réel.
 - Ne jamais simplifier silencieusement une question, sa notation ou les dépendances d'une activité pour la rendre exportable.
 - Séparer les deux publics : cours utilisable pour l’apprenant, choix/statuts/réserves dans les fichiers du responsable. Les données d’exercice peuvent être inventées sans étiqueter le produit « fictif ». Conserver données et secrets uniquement dans les emplacements autorisés ; les exemples de la skill restent synthétiques.
-- L'autorisation de préparer des fichiers ne vaut pas autorisation d'installer, d'envoyer ou de publier. Les scripts PHP inclus restent réservés à une validation locale ; voir leurs limites avant usage.
+- L'autorisation de préparer des fichiers ou de travailler dans l'atelier ne vaut pas autorisation d'installer, d'envoyer ou de publier sur le site cible. Les scripts PHP fournis n'agissent que sur une instance en boucle locale : ne jamais les déployer sur un site de production ni lever leurs garde-fous.
 
 ## Livrer
 

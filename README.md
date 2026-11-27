@@ -1,12 +1,10 @@
-# Concepteur de cours Moodle — 0.8.1
-
-> **Désuète depuis le 2026-11-24.** Cette skill est remplacée par le dépôt `concepteur-cours-moodle`, reconstruit à partir de modèles `.mbz`. Elle reste consultable, mais elle n'évolue plus. Son nom d'installation devient `concepteur-cours-moodle-v1`.
+# Concepteur de cours Moodle — 0.9.0
 
 Une skill en français pour les conseillers pédagogiques et les enseignants qui souhaitent concevoir, construire et vérifier des cours Moodle avec une IA. Elle réunit une démarche de cocréation, des procédures à consulter selon la tâche, des exemples fictifs et des outils de fabrication. Elle n'est ni un plugin Moodle ni un constructeur universel.
 
 ## Une démarche avec validation humaine
 
-Le travail suit cinq passes : **1. Conception, 2. Brouillon fonctionnel, 3. Maquettes UX, 4. Finalisation, 5. Essai**. Le brouillon prépare réellement les activités et ressources ; son import dans le Moodle existant et le retour utilisateur précèdent les maquettes du cours, des documents et de l’attestation. La finalisation applique les choix validés. Mise en production et maintenance restent distinctes. La personne responsable valide chaque passage ; des phases peuvent être fusionnées sur sa décision. Pour une petite modification, seules les phases pertinentes sont reprises.
+Le travail suit cinq passes : **1. Conception, 2. Brouillon fonctionnel, 3. Maquettes UX, 4. Finalisation, 5. Essai**. Le brouillon prépare réellement les activités et ressources ; il est construit et vérifié dans un Moodle de développement s'il en existe un, puis parcouru par la personne responsable, dont le retour précède les maquettes du cours, des documents et de l’attestation. La finalisation applique les choix validés. Mise en production et maintenance restent distinctes. La personne responsable valide chaque passage et chaque choix pédagogique ; à l'intérieur d'une passe, les opérations techniques autorisées s'enchaînent sans validation par itération. Des phases peuvent être fusionnées sur sa décision. Pour une petite modification, seules les phases pertinentes sont reprises.
 
 Une section pilote permet de valider le contenu puis la direction visuelle avant de décliner le cours. Pour une nouvelle direction, l'IA propose deux ou trois variantes. Chaque section dispose ensuite d'une maquette HTML sur écran et mobile ; une forme allégée exige un accord humain. L'expérience utilisateur et l'accessibilité guident le choix des composants du thème.
 
@@ -39,16 +37,16 @@ Le contrat v5 ajoute Glossaire, pratique sans note avec fichiers de consigne, H5
 
 ## Prérequis
 
-**Aucune installation de Moodle ni aucun serveur web local ne sont requis pour utiliser la skill.** L'utilisateur importe/restaure les livrables compatibles dans son Moodle existant, dans un cours de test autorisé, puis transmet ses observations. La skill fournit les étapes et vérifications décrites dans [le parcours d'import](references/sauvegardes.md#parcours-utilisateur-sans-serveur-local). La fabrication automatique d'un cours complet dépend des outils disponibles ; les scripts natifs ci-dessous restent réservés au développement. Pour les outils hors ligne, prévoir selon la tâche :
+**Aucune installation de Moodle ni aucun serveur web local ne sont requis pour utiliser la skill.** L'utilisateur importe/restaure les livrables compatibles dans son Moodle existant, dans un cours de test autorisé, puis transmet ses observations. La skill fournit les étapes et vérifications décrites dans [le parcours d'import](references/sauvegardes.md#parcours-utilisateur-sans-serveur-local). Si un Moodle de développement autorisé est disponible, la skill l'exploite pour fabriquer, restaurer et vérifier le cours avant cet import ; sinon, elle prépare hors ligne ce qui est réalisable. Pour les outils hors ligne, prévoir selon la tâche :
 
 - **Python 3.13 ou plus récent**, pour les scripts Python et leurs tests ; ils utilisent la bibliothèque standard.
 - **FFmpeg**, pour encoder les vidéos et produire les affiches ; la chaîne a été testée avec la version 7.1. Voir [la procédure vidéo/H5P](references/chaine-video-h5p.md) pour la provenance et `FFMPEG_EXE`.
 - **Custom certificate**, déjà disponible et compatible avec le Moodle cible, pour une attestation utilisant ce plugin ; il n'est pas fourni. S'il manque, faire préciser une réalisation compatible avec le site.
 - Pour H5P, les médias et une sauvegarde de référence autorisée contenant les bibliothèques compatibles. La skill ne fournit pas ces bibliothèques et ne les télécharge pas automatiquement.
 
-**Développement de la skill seulement :** les scripts sous `scripts/moodle/` nécessitent PHP CLI et une instance Moodle locale isolée et autorisée, déjà disponible dans l'environnement de développement. PHP doit satisfaire les exigences de cette instance. Les essais réels ont utilisé PHP 8.2.4 ; les tests par doublures, PHP 8.5.12. `PHP_BIN` sélectionne le binaire pour les tests. Ces scripts privilégiés ne doivent pas être transférés sur le serveur de l'utilisateur ni leurs garde-fous levés pour permettre un import.
+**Avec un Moodle de développement :** les scripts sous `scripts/moodle/` nécessitent PHP CLI et une instance Moodle locale (boucle locale) autorisée, déjà disponible. Ses règles d'usage (démarrage, comptes, nettoyage) relèvent des consignes du projet ou de l'environnement ; voir [l'exemple de consignes d'atelier](assets/exemple-consignes-atelier.md). PHP doit satisfaire les exigences de cette instance. Les essais réels ont utilisé PHP 8.2.4 ; les tests par doublures, PHP 8.5.12. `PHP_BIN` sélectionne le binaire pour les tests. Ces scripts privilégiés ne doivent pas être transférés sur le serveur de l'utilisateur ni leurs garde-fous levés pour permettre un import.
 
-Lire [leurs conditions d'exécution](references/automatisation.md) et [les contrats](references/contrat-structure.md) avant un essai de développement. Les contrats v1 à v5 restent pris en charge. Le [profil v5](references/contrat-experience-v5.md) ne fournit pas encore de fichier d'import natif des termes du Glossaire : prévoir une saisie manuelle ou une voie d'import vérifiée, sans demander de CLI à l'utilisateur. Aucun outil, compte ou serveur n'est installé par la copie de cette skill.
+Lire [leurs conditions d'exécution](references/automatisation.md) et [les contrats](references/contrat-structure.md) avant leur usage. Les contrats v1 à v5 restent pris en charge. Le [profil v5](references/contrat-experience-v5.md) ne génère pas hors ligne de fichier d'import des termes du Glossaire : dans un Moodle de développement, livrer l'export XML natif ; sinon, prévoir une saisie manuelle, sans demander de CLI à l'utilisateur. Aucun outil, compte ou serveur n'est installé par la copie de cette skill.
 
 ## Installation dans un agent local
 
