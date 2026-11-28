@@ -69,6 +69,15 @@ verif($course->enablecompletion == 1, 'suivi d\'achèvement activé');
 $ctx = context_course::instance($course->id);
 verif(count($fs->get_area_files($ctx->id, 'course', 'overviewfiles', 0, '', false)) == ($s->image_count ?? 1), 'nombre d’images du cours');
 
+// Moodle place toujours un module non affiché (qbank) en section 0 : comparer la composition effective.
+$effectives = mcb_sections_effectives($s);
+foreach ($s->sections as $num => $sec) {
+    foreach ($sec->activities as $a) {
+        if ($num > 0 && !mcb_type_affichable($a->type)) {
+            echo "  INFO  $a->type « $a->name » déclaré en section $num, placé par Moodle en section 0\n";
+        }
+    }
+}
 $attendu = 0;
 foreach ($s->sections as $num => $sec) {
     $section = $modinfo->get_section_info($num);
@@ -78,8 +87,9 @@ foreach ($s->sections as $num => $sec) {
             $section->summary === mcb_resume_section($sec,$projet,$course->id,5),'HTML riche et intégrations de la section');
     }
     $cms = array_values(array_filter(array_map(fn($id) => $modinfo->cms[$id], $modinfo->sections[$num] ?? [])));
-    verif(count($cms) == count($sec->activities), "  " . count($cms) . " activité(s) sur " . count($sec->activities));
-    foreach ($sec->activities as $i => $a) {
+    $acts = $effectives[$num];
+    verif(count($cms) == count($acts), "  " . count($cms) . " activité(s) sur " . count($acts));
+    foreach ($acts as $i => $a) {
         $cm = $cms[$i] ?? null;
         if (!$cm || $cm->name !== $a->name) { verif(false, "  activité absente : $a->name"); continue; }
         $expectedtype = $a->type === 'h5p' ? 'h5pactivity' : $a->type;

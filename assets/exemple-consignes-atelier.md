@@ -11,7 +11,7 @@ Ces consignes appartiennent au projet ou à l'environnement (`CLAUDE.md`, `AGENT
 - Autorisé sans validation par itération : créer des cours d'essai, restaurer des sauvegardes, créer des comptes fictifs, parcourir comme apprenant, prendre des captures, diagnostiquer, corriger et reconstruire.
 - Interdit : le site de production https://moodle.exemple.org, toute donnée réelle d'élève ou de personnel, l'installation de plugins sans demande.
 - En fin de travail : masquer les cours d'essai, suspendre les comptes fictifs, arrêter l'instance.
-- Déclaration : le fichier `concepteur-cours-moodle-atelier.txt` est déposé à la racine de `D:\moodle-dev\moodledata` ; il permet les options `--atelier` des scripts (cours visible pour l'export, la reprise du Glossaire et la vérification).
+- Déclaration : le fichier `concepteur-cours-moodle-atelier.txt` est déposé à la racine de `D:\moodle-dev\moodledata` ; il permet les options `--atelier` des scripts (cours visible pour l'export, la reprise du Glossaire et la vérification). Il atteste la nature de l'instance et n'autorise rien par lui-même.
 - Site cible : thème Boost ; Custom certificate disponible ; activités furtives permises.
 ```
 

@@ -56,6 +56,7 @@ Choisir la voie réellement disponible : atelier, préparation de fichiers ou re
 - Distinguer paquet H5P, banque de contenus, activité source, affichage intégré, tentative, note et achèvement. Vérifier les liens nécessaires au besoin réel.
 - Ne jamais simplifier silencieusement une question, sa notation ou les dépendances d'une activité pour la rendre exportable.
 - Séparer les deux publics : cours utilisable pour l’apprenant, choix/statuts/réserves dans les fichiers du responsable. Les données d’exercice peuvent être inventées sans étiqueter le produit « fictif ». Conserver données et secrets uniquement dans les emplacements autorisés ; les exemples de la skill restent synthétiques.
+- Aucune opération destructrice sans autorisation explicite qui la nomme, y compris dans l'atelier : suppression de cours, d'activité ou de compte, restauration qui remplace un contenu, purge ou réinitialisation. Pour recommencer, créer une nouvelle version (suffixe d'itération) ; les scripts fournis ne suppriment rien.
 - L'autorisation de préparer des fichiers ou de travailler dans l'atelier ne vaut pas autorisation d'installer, d'envoyer ou de publier sur le site cible. Les scripts PHP fournis n'agissent que sur une instance en boucle locale : ne jamais les déployer sur un site de production ni lever leurs garde-fous.
 
 ## Livrer

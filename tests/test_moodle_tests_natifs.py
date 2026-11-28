@@ -4,12 +4,24 @@ import json
 import subprocess
 import unittest
 import test_moodle_cli as cli
+import test_moodle_livre_devoir as livre
 
 
 @unittest.skipUnless(cli.PHP, 'PHP_BIN requis')
 class TestsNatifsTests(unittest.TestCase):
     setUp = cli.MoodleCliTests.setUp
     run_script = cli.MoodleCliTests.run_script
+
+    def test_bank_declared_in_later_section_is_compared_in_section_zero(self):
+        s=self.spec()
+        acts=s['sections'][0]['activities']
+        s['sections'].append(dict(name='Suite',activities=[acts.pop(0), acts.pop(0)]))
+        s['sections'][0]['activities']=[dict(type='page',name='Accueil',completion='none')]
+        code='''$e=mcb_sections_effectives($s);
+        foreach ($e as $n=>$l) { echo $n, ':', implode(',', array_map(fn($a)=>$a->type,$l)), ';'; }'''
+        r=livre.LivreDevoirTests.helper(self,s,code)
+        self.assertEqual(r.returncode,0,r.stderr)
+        self.assertEqual(r.stdout,'0:page,qbank;1:quiz;')
 
     def spec(self):
         questions=[dict(key='u',type='multichoice',name='Unique',text='Choisir',mark=1,single=True,

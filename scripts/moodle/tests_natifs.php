@@ -263,3 +263,29 @@ function mcb_verifier_test($cm, $a, int $courseid): bool {
     if (abs((float)$quiz->sumgrades - array_sum(array_column($slots, 'maxmark'))) > 0.000001) { return false; }
     return true;
 }
+
+/** Vrai si Moodle affiche ce type de module dans une section ; qbank ne l'est pas (FEATURE_CAN_DISPLAY). */
+function mcb_type_affichable(string $type): bool {
+    $mod = $type === 'h5p' ? 'h5pactivity' : $type;
+    if (class_exists('course_modinfo') && method_exists('course_modinfo', 'is_mod_type_visible_on_course')) {
+        return course_modinfo::is_mod_type_visible_on_course($mod);
+    }
+    return $mod !== 'qbank';
+}
+
+/**
+ * Composition effective des sections : Moodle place d'office un module non affiché en section 0
+ * (course/modlib.php), après les activités créées avant lui. Le contrat n'est pas modifié.
+ */
+function mcb_sections_effectives($s): array {
+    $res = [];
+    $deplaces = [];
+    foreach ($s->sections as $num => $sec) {
+        $res[$num] = [];
+        foreach ($sec->activities as $a) {
+            if ($num > 0 && !mcb_type_affichable($a->type)) { $deplaces[] = $a; } else { $res[$num][] = $a; }
+        }
+    }
+    $res[0] = array_merge($res[0] ?? [], $deplaces);
+    return $res;
+}

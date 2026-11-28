@@ -4,7 +4,7 @@ Extension de [structure.json](contrat-structure.md), pour Moodle 5.1. Les versio
 
 ## Banque
 
-Activité `type: "qbank"`, `completion: "none"`, `course_required: false`, avec `questions` non vide. Déclarer la banque **avant les tests qui s'y réfèrent**, dans la **section 0** du contrat : Moodle 5.1 y place toujours ce module non affiché (`course/modlib.php`), et une autre section fait échouer le vérificateur (constaté dans les essais du 2026-11-27). Le constructeur crée un module qbank standard masqué, sans achèvement : ce n'est pas une activité d'apprentissage à cocher. Les questions sont placées dans sa catégorie par défaut, dans le contexte du module, et sauvegardées par les API des types natifs, avec leurs entrées et versions prêtes.
+Activité `type: "qbank"`, `completion: "none"`, `course_required: false`, avec `questions` non vide. Déclarer la banque **avant les tests qui s'y réfèrent**. Moodle place toujours ce module non affiché en **section 0** (`course/modlib.php`), quelle que soit la section déclarée, après les activités déjà créées. Le vérificateur compare donc chaque section à sa composition effective et signale ce placement en information. Déclarer la banque en section 0 évite cette information. Le constructeur crée un module qbank standard masqué, sans achèvement : ce n'est pas une activité d'apprentissage à cocher. Les questions sont placées dans sa catégorie par défaut, dans le contexte du module, et sauvegardées par les API des types natifs, avec leurs entrées et versions prêtes.
 
 Chaque question porte :
 
