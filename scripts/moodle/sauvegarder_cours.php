@@ -1,7 +1,8 @@
 <?php
-// Export natif sans données d'utilisateurs ; instance locale jetable uniquement.
+// Export natif sans données d'utilisateurs ; instance locale, cours masqué ou atelier déclaré (--atelier).
+// --badges inclut les définitions de badges du cours ; users reste à 0, donc aucune attribution.
 define('CLI_SCRIPT', true);
-$opts = getopt('', ['moodle:', 'courseid:', 'fichier:', 'validation-locale']);
+$opts = getopt('', ['moodle:', 'courseid:', 'fichier:', 'validation-locale', 'atelier', 'badges']);
 if (!isset($opts['validation-locale']) || empty($opts['moodle']) ||
         !ctype_digit((string)($opts['courseid'] ?? '')) || (int)$opts['courseid'] < 1 || empty($opts['fichier'])) {
     fwrite(STDERR, "Exiger --validation-locale --moodle --courseid positif --fichier nouveau.mbz.\n");
@@ -14,14 +15,17 @@ if (strtolower(pathinfo($output, PATHINFO_EXTENSION)) !== 'mbz' || file_exists($
 }
 require(rtrim($opts['moodle'], '/\\') . '/config.php');
 require(__DIR__ . '/validation_locale.php');
+require(__DIR__ . '/atelier.php');
+$atelier = mcb_atelier($opts);
+$badges = array_key_exists('badges', $opts);
 require_once($CFG->dirroot . '/backup/util/includes/backup_includes.php');
 $bc = null;
 $stream = null;
 $reserved = false;
 try {
     $course = get_course((int)$opts['courseid']);
-    if ((int)$course->visible !== 0) {
-        throw new RuntimeException('Seul un cours masqué de validation peut être exporté par ce script.');
+    if ((int)$course->visible !== 0 && !$atelier) {
+        throw new RuntimeException('Cours visible : exporter un cours masqué, ou ajouter --atelier dans un atelier déclaré.');
     }
     $stream = @fopen($output, 'xb');
     if (!$stream) { throw new RuntimeException('Impossible de réserver une sortie neuve.'); }
@@ -34,6 +38,7 @@ try {
     // users est obligatoire ; ne jamais continuer si une exclusion verrouillée reste active.
     $exclus = ['users', 'anonymize', 'role_assignments', 'comments', 'badges', 'calendarevents',
         'userscompletion', 'logs', 'grade_histories', 'groups', 'competencies', 'xapistate', 'legacyfiles'];
+    if ($badges) { $exclus = array_values(array_diff($exclus, ['badges'])); }
     if (!$plan->setting_exists('users')) { throw new RuntimeException('Réglage users absent.'); }
     foreach ($exclus as $name) {
         if (!$plan->setting_exists($name)) { continue; }
@@ -46,6 +51,12 @@ try {
         $setting = $plan->get_setting($name);
         if ($setting->get_status() == base_setting::NOT_LOCKED) { $setting->set_value(1); }
         if ((int)$setting->get_value() !== 1) { throw new RuntimeException("Contenu désactivé : $name"); }
+    }
+    if ($badges) {
+        if (!$plan->setting_exists('badges')) { throw new RuntimeException('Réglage badges absent.'); }
+        $setting = $plan->get_setting('badges');
+        if ($setting->get_status() == base_setting::NOT_LOCKED) { $setting->set_value(1); }
+        if ((int)$setting->get_value() !== 1) { throw new RuntimeException('Badges verrouillés ou désactivés sur ce site.'); }
     }
     $plan->get_setting('filename')->set_value(basename($output));
     // Recontrôler users après propagation des dépendances de réglages.
@@ -66,7 +77,8 @@ try {
     $stream = null;
     $bc->destroy();
     $bc = null;
-    echo "Sauvegarde locale produite, users=0. Inspecter le .mbz et tester sa restauration.\n";
+    echo 'Sauvegarde locale produite, users=0' . ($badges ? ', définitions de badges incluses' : '')
+        . ". Inspecter le .mbz et tester sa restauration.\n";
 } catch (Throwable $e) {
     if (is_resource($stream)) { fclose($stream); }
     if ($reserved) { @unlink($output); }

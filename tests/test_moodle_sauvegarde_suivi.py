@@ -50,6 +50,7 @@ class backup_controller {
    if ($this->plan->get_setting($name)->get_value()!==1) { throw new \Exception('MISSING_REQUIRED_CONTENT:'.$name); }
   }
   if (getenv('EXEC_FAIL')==='1') { throw new \Exception('FAKE_BACKUP_FAILURE'); }
+  if (getenv('EXPECT_BADGES')!==false && (string)$this->plan->get_setting('badges')->get_value()!==getenv('EXPECT_BADGES')) { throw new \Exception('BADGES_MISMATCH'); }
  }
  function get_results() { return ['backup_destination'=>new NativeFile()]; }
  function destroy() {}
@@ -110,6 +111,42 @@ class Modinfo {
                 result,out=self.backup(**env)
                 self.assertEqual(result.returncode,2,result.stdout+result.stderr)
                 self.assertFalse(out.exists())
+
+    def export(self, *extra, **env):
+        self.n = getattr(self, 'n', 0) + 1
+        out = self.root / f'export-{self.n}.mbz'
+        r = self.run_script('sauvegarder_cours.php', '--validation-locale', '--courseid=1', f'--fichier={out}', *extra, **env)
+        return r, out
+
+    def test_visible_course_export_only_in_declared_workshop(self):
+        self.prepare()
+        r, out = self.export(TEST_VISIBLE='1')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn('Cours visible', r.stderr)
+        self.assertFalse(out.exists())
+        r, out = self.export('--atelier', TEST_VISIBLE='1')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn('Atelier non déclaré', r.stderr)
+        self.assertFalse(out.exists())
+        data = cli.MoodleCliTests.declarer_atelier(self)
+        r, out = self.export('--atelier', TEST_VISIBLE='1', TEST_DATAROOT=data)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(out.read_bytes(), b'NATIVE-FAKE')
+        r, out = self.export('--atelier', TEST_VISIBLE='1', TEST_DATAROOT=data, TEST_DBHOST='"remote.invalid"')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertFalse(out.exists())
+
+    def test_badges_definitions_optional_users_still_excluded(self):
+        self.prepare()
+        r, out = self.export(EXPECT_BADGES='0')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn('badges', r.stdout)
+        r, out = self.export('--badges', EXPECT_BADGES='1')
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('définitions de badges incluses', r.stdout)
+        r, out = self.export('--badges', LOCKED_SETTING='users')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertFalse(out.exists())
 
     def test_native_backup_requires_assertion_before_bootstrap(self):
         (self.moodle/'config.php').write_text('BOOTSTRAP_MUST_NOT_RUN',encoding='utf8')

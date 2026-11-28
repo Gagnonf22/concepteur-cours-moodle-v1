@@ -9,6 +9,10 @@
 - Consignes propres à une installation renvoyées aux consignes du projet ou de l'environnement ; nouvel exemple `assets/exemple-consignes-atelier.md`.
 - Restauration native documentée (`admin/cli/restore_backup.php` vers un cours neuf), diagnostic H5P reproduit d'abord dans l'atelier, export XML natif du Glossaire depuis l'atelier.
 - Passages périmés alignés sur la matrice des capacités (constructeur v1 à v5, sauvegardeur et Feedback vérifiés en instance, intégration H5P v5).
+- **Atelier déclaré (scripts) :** `--atelier` permet d'exporter, de reprendre le Glossaire et de vérifier un cours visible, seulement si le fichier `concepteur-cours-moodle-atelier.txt` est présent à la racine du `dataroot` ; sinon refus explicite. Nouveau `scripts/moodle/atelier.php`. Garde boucle locale/base locale, `users=0`, sortie neuve et refus de collision inchangés.
+- **Badges :** `sauvegarder_cours.php --badges` exporte les définitions de badges du cours, sans attribution ; défaut inchangé (exclus).
+- Contrat des tests natifs : la banque se déclare en section 0, où Moodle 5.1 la place toujours.
+- 130 tests (4 nouveaux) ; essai réel du 2026-11-27 sur Moodle 5.1.8+ local : 12 contrôles conformes.
 
 ## 0.8.1 — 2026-11-04 — Diagnostic des dysfonctionnements H5P
 

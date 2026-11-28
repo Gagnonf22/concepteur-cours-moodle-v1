@@ -2,17 +2,21 @@
 // Étape explicite après restauration native users=0, qui omet les entrées du Glossaire.
 // Reprend uniquement les définitions du modèle transportées dans sa zone intro.
 define('CLI_SCRIPT',true);
-$opts = getopt('', ['moodle:','courseid:','validation-locale']);
+$opts = getopt('', ['moodle:','courseid:','validation-locale','atelier']);
 if (!isset($opts['validation-locale']) || empty($opts['moodle']) ||
         !ctype_digit((string)($opts['courseid'] ?? '')) || (int)$opts['courseid'] < 1) {
     fwrite(STDERR,"Exiger --validation-locale --moodle --courseid positif.\n"); exit(2);
 }
 require(rtrim($opts['moodle'],'/\\') . '/config.php');
 require(__DIR__ . '/validation_locale.php');
+require(__DIR__ . '/atelier.php');
+$atelier = mcb_atelier($opts);
 require_once($CFG->dirroot . '/mod/glossary/lib.php');
 require_once(__DIR__ . '/activites_etendues.php');
 $course = get_course((int)$opts['courseid']);
-if ((int)$course->visible !== 0) { fwrite(STDERR,"Cours local masqué requis.\n"); exit(2); }
+if ((int)$course->visible !== 0 && !$atelier) {
+    fwrite(STDERR,"Cours local masqué requis, sauf avec --atelier dans un atelier déclaré.\n"); exit(2);
+}
 $pending = [];
 // Tout précontrôler avant d'ajouter une entrée : ne jamais écraser un lexique existant.
 foreach (get_fast_modinfo($course)->cms as $cm) {

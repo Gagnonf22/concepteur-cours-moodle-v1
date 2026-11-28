@@ -1,10 +1,10 @@
 <?php
 // Vérifie un cours restauré à partir de la sauvegarde : structure, achèvement, notes, fichiers.
 //
-// Usage : php verifier_cours.php --moodle=<dossier config.php> --courseid=<id> --projet=<dossier du projet>
+// Usage : php verifier_cours.php --moodle=<dossier config.php> --courseid=<id> --projet=<dossier du projet> [--atelier]
 
 define('CLI_SCRIPT', true);
-$opts = getopt('', ['moodle:', 'courseid:', 'projet:', 'validation-locale', 'apprenants:']);
+$opts = getopt('', ['moodle:', 'courseid:', 'projet:', 'validation-locale', 'apprenants:', 'atelier']);
 if (!isset($opts['validation-locale']) || empty($opts['moodle']) || empty($opts['projet']) ||
         !ctype_digit((string)($opts['courseid'] ?? '')) || (int)$opts['courseid'] < 1) {
     fwrite(STDERR, "Exiger --validation-locale --moodle --projet --courseid positif.\n");
@@ -12,6 +12,8 @@ if (!isset($opts['validation-locale']) || empty($opts['moodle']) || empty($opts[
 }
 require(rtrim($opts['moodle'], '/\\') . '/config.php');
 require(__DIR__ . '/validation_locale.php');
+require(__DIR__ . '/atelier.php');
+$atelier = mcb_atelier($opts);
 require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->libdir . '/gradelib.php');
 require_once($CFG->libdir . '/completionlib.php');
@@ -61,7 +63,8 @@ function verif($ok, $libelle) {
 }
 
 echo "Cours $course->id : « $course->fullname » ($course->shortname), format $course->format\n";
-verif($course->visible == 0, 'cours masqué');
+if ($course->visible != 0 && $atelier) { echo "  INFO  cours visible, accepté dans l'atelier déclaré\n"; }
+else { verif($course->visible == 0, 'cours masqué'); }
 verif($course->enablecompletion == 1, 'suivi d\'achèvement activé');
 $ctx = context_course::instance($course->id);
 verif(count($fs->get_area_files($ctx->id, 'course', 'overviewfiles', 0, '', false)) == ($s->image_count ?? 1), 'nombre d’images du cours');

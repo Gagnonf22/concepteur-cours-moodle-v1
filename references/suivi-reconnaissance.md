@@ -24,7 +24,7 @@ Un téléchargement de PDF a été confirmé par l'utilisateur sur un livrable h
 
 ## Badge
 
-Définir sa signification et ses critères si le besoin prévoit une reconnaissance par badge. Vérifier règles d'attribution, visibilité et émission dans le site. Une définition de badge dans une sauvegarde n'est pas une preuve d'attribution à un participant. Un badge ne remplace pas automatiquement une attestation PDF.
+Définir sa signification et ses critères si le besoin prévoit une reconnaissance par badge. Vérifier règles d'attribution, visibilité et émission dans le site. Une définition de badge dans une sauvegarde n'est pas une preuve d'attribution à un participant. Un badge ne remplace pas automatiquement une attestation PDF. Dans l'atelier, le sauvegardeur exporte les définitions de badges avec `--badges` ; Moodle les restaure inactifs, à activer dans le cours destination ([conditions](automatisation.md)).
 
 ## Export partiel
 

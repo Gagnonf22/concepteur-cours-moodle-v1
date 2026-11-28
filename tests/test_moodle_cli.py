@@ -17,7 +17,7 @@ SCRIPTS = Path(__file__).resolve().parents[1] / 'scripts/moodle'
 CONFIG = r'''<?php
 namespace core\session { class manager { static function set_user($x) {} } }
 namespace {
-$CFG = (object)['libdir' => __DIR__.'/lib', 'dirroot' => __DIR__, 'wwwroot' => getenv('TEST_WWWROOT') ?: 'http://localhost'];
+$CFG = (object)['libdir' => __DIR__.'/lib', 'dirroot' => __DIR__, 'wwwroot' => getenv('TEST_WWWROOT') ?: 'http://localhost', 'dataroot' => getenv('TEST_DATAROOT') ?: ''];
 if (getenv('TEST_DBHOST_MISSING') !== '1') {
  $CFG->dbhost = getenv('TEST_DBHOST') !== false ? json_decode(getenv('TEST_DBHOST')) : 'localhost';
 }
@@ -28,7 +28,7 @@ class context_user { static function instance($x) { return (object)['id'=>1]; } 
 class context_course { static function instance($x) { return (object)['id'=>1]; } }
 class context_module { static function instance($x) { return (object)['id'=>1]; } }
 function get_admin() { return (object)['id'=>1]; }
-function get_course($x) { return (object)['id'=>1,'fullname'=>'Test','shortname'=>'test','format'=>'topics','visible'=>0,'enablecompletion'=>1]; }
+function get_course($x) { return (object)['id'=>1,'fullname'=>'Test','shortname'=>'test','format'=>'topics','visible'=>(int)(getenv('TEST_VISIBLE') ?: 0),'enablecompletion'=>1]; }
 class Files { function get_area_files($ctx,$component,$area,...$args) { return $component==='course' ? [(object)[]] : []; } }
 function get_file_storage() { return new Files(); }
 class DB {
@@ -153,6 +153,43 @@ class MoodleCliTests(unittest.TestCase):
         for value in ('1', 'null'):
             result = self.run_script('verifier_cours.php', '--courseid=1', TEST_COMPLETION='2', TEST_ITEM=value)
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+
+
+    def declarer_atelier(self):
+        data = self.root / 'data'
+        data.mkdir(exist_ok=True)
+        (data / 'concepteur-cours-moodle-atelier.txt').write_text('Atelier déclaré pour les essais.\n', encoding='utf-8')
+        return str(data)
+
+    def test_verifier_visible_course_only_in_declared_workshop(self):
+        base = dict(TEST_COMPLETION='2', TEST_ITEM='0', TEST_VISIBLE='1')
+        r = self.run_script('verifier_cours.php', '--courseid=1', **base)
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn('ÉCHEC cours masqué', r.stdout)
+        r = self.run_script('verifier_cours.php', '--courseid=1', '--atelier', **base)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn('Atelier non déclaré', r.stderr)
+        r = self.run_script('verifier_cours.php', '--courseid=1', '--atelier', TEST_DATAROOT=self.declarer_atelier(), **base)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('INFO  cours visible', r.stdout)
+        r = self.run_script('verifier_cours.php', '--courseid=1', '--atelier', TEST_DATAROOT=self.declarer_atelier(),
+                            TEST_WWWROOT='https://example.invalid', **base)
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+
+    def test_glossary_restore_visible_course_only_in_declared_workshop(self):
+        f = self.moodle / 'mod/glossary/lib.php'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text('<?php\n', encoding='utf-8')
+        r = self.run_script('restaurer_glossaires.php', '--validation-locale', '--courseid=1', TEST_VISIBLE='1')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn('masqué requis', r.stderr)
+        r = self.run_script('restaurer_glossaires.php', '--validation-locale', '--courseid=1', '--atelier', TEST_VISIBLE='1')
+        self.assertEqual(r.returncode, 2, r.stdout + r.stderr)
+        self.assertIn('Atelier non déclaré', r.stderr)
+        r = self.run_script('restaurer_glossaires.php', '--validation-locale', '--courseid=1', '--atelier',
+                            TEST_VISIBLE='1', TEST_DATAROOT=self.declarer_atelier())
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn('Glossaire(s)', r.stdout)
 
 
 if __name__ == '__main__':

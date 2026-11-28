@@ -6,7 +6,7 @@ La [version 5](contrat-experience-v5.md) ajoute Glossaire, fichiers de consigne 
 
 ## Structure et correspondance
 
-Objet racine : `version: 1` (implicite pour les anciens projets), `sections` tableau ordonné dès la section 0, `image_count` nombre d'images d'aperçu (défaut 1). Le vérificateur exige cours masqué et suivi actif. Chaque section porte `name` et `activities` dans l'ordre exact attendu. Chaque activité porte `type`, `name`, `completion` et, recommandé, `idnumber` unique correspondant à l'identifiant du module après restauration. Les identifiants numériques ne sont jamais repris d'un autre site.
+Objet racine : `version: 1` (implicite pour les anciens projets), `sections` tableau ordonné dès la section 0, `image_count` nombre d'images d'aperçu (défaut 1). Le vérificateur exige cours masqué et suivi actif ; avec `--atelier` dans un atelier déclaré ([conditions](automatisation.md)), un cours visible est signalé en information. Chaque section porte `name` et `activities` dans l'ordre exact attendu. Chaque activité porte `type`, `name`, `completion` et, recommandé, `idnumber` unique correspondant à l'identifiant du module après restauration. Les identifiants numériques ne sont jamais repris d'un autre site.
 
 | Type | Champs et contrôles |
 |---|---|

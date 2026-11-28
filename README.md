@@ -73,7 +73,7 @@ Depuis la racine de la skill, exécuter les tests sans créer de cache :
 python -B -m unittest discover -s tests -q
 ```
 
-Configurer `FFMPEG_EXE` et `PHP_BIN` si les exécutables ne sont pas disponibles par leur nom. La suite comporte **126 tests** ; les tests dépendants d'outils absents peuvent être ignorés et doivent être signalés comme tels. Ce résultat hors ligne ne remplace pas l'essai d'un vrai parcours étudiant dans l'instance cible.
+Configurer `FFMPEG_EXE` et `PHP_BIN` si les exécutables ne sont pas disponibles par leur nom. La suite comporte **130 tests** ; les tests dépendants d'outils absents peuvent être ignorés et doivent être signalés comme tels. Ce résultat hors ligne ne remplace pas l'essai d'un vrai parcours étudiant dans l'instance cible.
 
 ## Limites et diffusion
 

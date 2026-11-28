@@ -26,7 +26,7 @@ Profil : dictionnaire, termes uniques, définitions HTML non vides, entrées app
 
 **Limite native importante :** Moodle 5.1 omet les entrées du Glossaire lorsque la sauvegarde est faite sans utilisateurs. Le constructeur v5 transporte donc aussi les seules définitions du modèle, sans auteurs ni traces, dans `entrees-modele.json`, zone de fichiers `mod_glossary/intro`, incluse dans la sauvegarde native.
 
-Après restauration native sans utilisateurs dans un **cours local masqué**, exécuter l'étape complémentaire :
+Après restauration native sans utilisateurs dans un **cours local masqué**, ou visible avec `--atelier` dans un atelier déclaré ([conditions](automatisation.md)), exécuter l'étape complémentaire :
 
 ```text
 php scripts/moodle/restaurer_glossaires.php --moodle=<dossier config.php> --courseid=<cours restauré> --validation-locale
